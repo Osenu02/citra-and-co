@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Citra &amp; Co. Studio — Opening hours, pottery workshops, bookings and FAQs in Kandy.">
+  <title>Citra &amp; Co. — Studio &amp; Bookings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            citrus: '#F58220',
+            mist: '#EBEFEF',
+            sand: '#F1EEE9',
+            ink: '#1D1B19'
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Inter', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-sand font-sans text-ink text-sm leading-relaxed antialiased">
+
+  <div class="max-w-[1200px] mx-auto bg-white shadow-sm">
+    <!-- ========== HEADER & NAVIGATION ========== -->
+    <header class="bg-white">
+      <div class="flex items-center justify-between gap-4 px-5 sm:px-10 py-5 border-b border-[#F1EEE9]">
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0" aria-label="Citra and Co. home">
+          <span class="bg-citrus text-white font-serif text-base font-semibold px-2.5 py-1.5">C&amp;</span>
+          <span class="font-serif text-xs font-semibold tracking-[0.2em] leading-tight uppercase">
+            CITRA<br><em class="not-italic text-citrus">&amp; CO.</em>
+          </span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Main navigation">
+          <a href="index.html" class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#7A746D] hover:text-ink transition">Home</a>
+          <a href="shop.html" class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#7A746D] hover:text-ink transition">Shop</a>
+          <a href="index.html#collections" class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#7A746D] hover:text-ink transition">Collections</a>
+          <a href="index.html#journal" class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#7A746D] hover:text-ink transition">Journal</a>
+          <a href="index.html#about" class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#7A746D] hover:text-ink transition">About</a>
+          <a href="studio.html" class="text-[11px] font-medium uppercase tracking-[0.16em] text-citrus border-b-2 border-citrus pb-0.5" aria-current="page">Studio</a>
+        </nav>
+
+        <div class="flex items-center gap-3 sm:gap-4">
+          <a href="#book" class="hidden sm:inline-block text-[11px] font-medium uppercase tracking-[0.16em] text-[#7A746D] hover:text-ink transition">Book a visit</a>
+          <button id="bagButton" type="button" class="inline-flex items-center gap-1.5 border border-[#F7C9A0] rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-citrus hover:bg-[#FFF3EA] transition">
+            <span class="w-2 h-2 rounded-full bg-citrus"></span>
+            Bag ( <span data-bag-count>0</span> )
+          </button>
+          <button id="menuToggle" type="button" class="lg:hidden w-9 h-9 border border-[#ECECEC] flex items-center justify-center text-lg text-ink hover:border-citrus transition" aria-label="Open menu" aria-expanded="false">☰</button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobileMenu" class="hidden lg:hidden px-5 py-4 border-b border-[#ECECEC] bg-white" aria-label="Mobile navigation">
+        <ul class="flex flex-col gap-3">
+          <li><a href="index.html" class="block text-[11px] uppercase tracking-[0.16em] text-[#7A746D] hover:text-ink py-1">Home</a></li>
+          <li><a href="shop.html" class="block text-[11px] uppercase tracking-[0.16em] text-[#7A746D] hover:text-ink py-1">Shop</a></li>
+          <li><a href="index.html#collections" class="block text-[11px] uppercase tracking-[0.16em] text-[#7A746D] hover:text-ink py-1">Collections</a></li>
+          <li><a href="index.html#journal" class="block text-[11px] uppercase tracking-[0.16em] text-[#7A746D] hover:text-ink py-1">Journal</a></li>
+          <li><a href="index.html#about" class="block text-[11px] uppercase tracking-[0.16em] text-[#7A746D] hover:text-ink py-1">About</a></li>
+          <li><a href="studio.html" class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-citrus py-1" aria-current="page">Studio</a></li>
+          <li class="pt-2 border-t border-[#ECECEC]"><a href="#book" class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-citrus py-1">Book a visit</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ========== STUDIO HERO & OPENING HOURS ========== -->
+      <section class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] items-center gap-8 px-6 sm:px-10 py-11 hero-gradient">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.18em] text-[#7A746D] mb-2">
+            <a href="index.html" class="hover:text-ink">Home</a> / <span class="text-citrus">Studio</span>
+          </p>
+          <h1 class="font-serif text-3xl sm:text-[34px] font-semibold uppercase tracking-[0.1em] leading-[1.2] text-ink">
+            Visit our studio<br>
+            <span class="text-citrus">in the hills of Kandy</span>
+          </h1>
+          <p class="text-sm text-[#7A746D] mt-3 max-w-md">
+            Come by for tea, browse seconds at studio prices, or book a private pottery session for two. We keep the kettle warm.
+          </p>
+          <div class="flex flex-wrap gap-3 mt-6">
+            <a href="#book" class="bg-citrus hover:bg-[#d96d0e] text-white text-[11px] font-semibold uppercase tracking-[0.16em] px-6 py-3 transition">
+              Book a visit
+            </a>
+            <a href="#faq" class="bg-white border border-[#ECECEC] hover:border-citrus text-citrus text-[11px] font-semibold uppercase tracking-[0.16em] px-6 py-3 transition">
+              Questions
+            </a>
+          </div>
+        </div>
+
+        <!-- Opening Hours Card -->
+        <aside class="bg-white border border-[#ECECEC] p-6 shadow-sm" aria-label="Opening hours">
+          <div class="flex items-start justify-between gap-3 pb-3 border-b border-[#F1EEE9]">
+            <div>
+              <h2 class="font-serif text-lg font-semibold uppercase tracking-[0.12em]">Opening hours</h2>
+              <p id="openNextNote" class="text-[11px] text-[#7A746D] mt-0.5">Checking schedule…</p>
+            </div>
+            <span id="openStatusBadge" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] bg-mist text-[#7A746D]">
+              <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+              <span id="openStatusText">Checking</span>
+            </span>
+          </div>
+
+          <ul id="hoursList" class="divide-y divide-[#F4F4F4] text-xs mt-1">
+            <li data-day="1" class="flex items-center justify-between py-2 text-[#7A746D]"><span>Monday</span><span>Closed</span></li>
+            <li data-day="2" class="flex items-center justify-between py-2 text-[#7A746D]"><span>Tuesday</span><span>Closed</span></li>
+            <li data-day="3" class="flex items-center justify-between py-2 text-[#7A746D]"><span>Wednesday</span><span>Closed</span></li>
+            <li data-day="4" class="flex items-center justify-between py-2 text-ink"><span>Thursday</span><span>10am – 6pm</span></li>
+            <li data-day="5" class="flex items-center justify-between py-2 text-ink"><span>Friday</span><span>10am – 6pm</span></li>
+            <li data-day="6" class="flex items-center justify-between py-2 text-ink"><span>Saturday</span><span>10am – 6pm</span></li>
+            <li data-day="0" class="flex items-center justify-between py-2 text-ink"><span>Sunday</span><span>10am – 6pm</span></li>
+          </ul>
+
+          <p class="text-[11px] text-[#7A746D] pt-3 mt-2 border-t border-[#F1EEE9]">
+            12 Peradeniya Road, Kandy · <span class="text-citrus font-medium">+94 81 234 5678</span>
+          </p>
+        </aside>
+      </section>
+
+      <!-- ========== EXPERIENCE CARDS ========== -->
+      <section class="px-6 sm:px-10 py-11 border-b border-[#ECECEC]" aria-labelledby="experiencesTitle">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+          <h2 id="experiencesTitle" class="font-serif text-xl font-semibold uppercase tracking-[0.12em]">Ways to spend the afternoon</h2>
+          <p class="text-[10px] uppercase tracking-[0.16em] text-[#7A746D]">Click one to start booking</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button type="button" class="experience-card text-left border border-[#ECECEC] bg-white hover:border-citrus p-6 transition hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between" data-experience="visit">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#7A746D]">Drop in</p>
+              <h3 class="font-serif text-lg font-semibold uppercase tracking-[0.1em] text-citrus mt-1">Studio visit</h3>
+              <p class="text-xs text-[#7A746D] mt-2 leading-relaxed">Tea, a tour of the kiln room and first pick of seconds.</p>
+            </div>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink mt-5 pt-3 border-t border-[#F4F4F4]">Free · 45 min</p>
+          </button>
+
+          <button type="button" class="experience-card text-left border border-[#F7B98A] bg-[#FFFEFC] hover:border-citrus p-6 transition hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between" data-experience="pottery">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.16em] text-citrus font-semibold">Most loved</p>
+              <h3 class="font-serif text-lg font-semibold uppercase tracking-[0.1em] text-citrus mt-1">Pottery for two</h3>
+              <p class="text-xs text-[#7A746D] mt-2 leading-relaxed">Throw your own cups on the wheel. We glaze and post them to you.</p>
+            </div>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink mt-5 pt-3 border-t border-[#F4F4F4]">$90 for two · 2 hrs</p>
+          </button>
+
+          <button type="button" class="experience-card text-left border border-[#ECECEC] bg-white hover:border-citrus p-6 transition hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between" data-experience="styling">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#7A746D]">One to one</p>
+              <h3 class="font-serif text-lg font-semibold uppercase tracking-[0.1em] text-citrus mt-1">Styling session</h3>
+              <p class="text-xs text-[#7A746D] mt-2 leading-relaxed">Bring photos of your room and we'll build a still life together.</p>
+            </div>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink mt-5 pt-3 border-t border-[#F4F4F4]">$35 · 1 hr</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========== BOOKING FORM & YOUR BOOKINGS ========== -->
+      <section id="book" class="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-8 px-6 sm:px-10 py-11 bg-[#FAF9F7] border-b border-[#ECECEC]">
+        <!-- Booking Form -->
+        <div>
+          <p class="text-[10px] font-medium uppercase tracking-[0.18em] text-citrus">Bookings</p>
+          <h2 class="font-serif text-2xl font-semibold uppercase tracking-[0.1em] mt-1">Reserve your visit</h2>
+          <p class="text-xs text-[#7A746D] mt-1 mb-6">We're open Thursday to Sunday. Fields marked * are required.</p>
+
+          <form id="bookingForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
+            <div class="sm:col-span-2">
+              <label for="bookingName" class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7A746D] mb-1">Full name *</label>
+              <input id="bookingName" name="name" type="text" placeholder="Amara Lee" class="w-full h-10 border border-[#DDDDDD] bg-white px-3 text-xs text-ink">
+              <p class="min-h-[18px] text-[11px] text-[#b42318] mt-1" data-error="name"></p>
+            </div>
+
+            <div>
+              <label for="bookingEmail" class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7A746D] mb-1">Email *</label>
+              <input id="bookingEmail" name="email" type="email" placeholder="amara@example.com" class="w-full h-10 border border-[#DDDDDD] bg-white px-3 text-xs text-ink">
+              <p class="min-h-[18px] text-[11px] text-[#b42318] mt-1" data-error="email"></p>
+            </div>
+
+            <div>
+              <label for="bookingPhone" class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7A746D] mb-1">Phone</label>
+              <input id="bookingPhone" name="phone" type="tel" placeholder="+94 7X XXX XXXX" class="w-full h-10 border border-[#DDDDDD] bg-white px-3 text-xs text-ink">
+              <p class="min-h-[18px] text-[11px] text-[#b42318] mt-1" data-error="phone"></p>
+            </div>
+
+            <div>
+              <label for="bookingExperience" class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7A746D] mb-1">Experience *</label>
+              <select id="bookingExperience" name="experience" class="w-full h-10 border border-[#DDDDDD] bg-white px-3 text-xs text-ink">
+                <option value="">Choose one...</option>
+                <option value="visit">Studio visit (Free)</option>
+                <option value="pottery">Pottery for two ($90)</option>
+                <option value="styling">Styling session ($35)</option>
+              </select>
+              <p class="min-h-[18px] text-[11px] text-[#b42318] mt-1" data-error="experience"></p>
+            </div>
+
+            <div>
+              <label for="bookingGuests" class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7A746D] mb-1">Guests *</label>
+              <input id="bookingGuests" name="guests" type="number" min="1" max="6" value="1" class="w-full h-10 border border-[#DDDDDD] bg-white px-3 text-xs text-ink">
+              <p class="min-h-[18px] text-[11px] text-[#b42318] mt-1" data-error="guests"></p>
+            </div>
+
+            <div>
+              <label for="bookingDate" class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7A746D] mb-1">Date *</label>
+              <input id="bookingDate" name="date" type="date" class="w-full h-10 border border-[#DDDDDD] bg-white px-3 text-xs text-ink">
+              <p class="min-h-[18px] text-[11px] text-[#b42318] mt-1" data-error="date"></p>
+            </div>
+
+            <div>
+              <label for="bookingTime" class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7A746D] mb-1">Time *</label>
+              <select id="bookingTime" name="time" class="w-full h-10 border border-[#DDDDDD] bg-white px-3 text-xs text-ink">
+                <option value="">Choose a time...</option>
+                <option value="10:00">10am</option>
+                <option value="11:00">11am</option>
+                <option value="12:00">12pm</option>
+                <option value="14:00">2pm</option>
+                <option value="15:00">3pm</option>
+                <option value="16:00">4pm</option>
+              </select>
+              <p class="min-h-[18px] text-[11px] text-[#b42318] mt-1" data-error="time"></p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <div class="flex items-center justify-between mb-1">
+                <label for="bookingNotes" class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7A746D]">Anything we should know?</label>
+                <span id="notesCounter" class="text-[10px] text-[#7A746D]">0 / 300</span>
+              </div>
+              <textarea id="bookingNotes" name="notes" rows="3" maxlength="300" placeholder="Optional — tea preference, celebration, accessibility notes..." class="w-full border border-[#DDDDDD] bg-white p-3 text-xs text-ink"></textarea>
+            </div>
+
+            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[#ECECEC]">
+              <p class="text-sm text-[#7A746D]">
+                Total: <strong id="bookingTotal" class="font-serif text-xl font-semibold text-citrus">$0</strong>
+              </p>
+              <button type="submit" class="bg-citrus hover:bg-[#d96d0e] text-white text-[11px] font-semibold uppercase tracking-[0.16em] px-7 py-3 transition">
+                Confirm booking
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Saved Bookings -->
+        <aside class="bg-white border border-[#ECECEC] p-6 self-start" aria-label="Your bookings">
+          <div class="flex items-center justify-between pb-3 border-b border-[#F1EEE9]">
+            <h2 class="font-serif text-lg font-semibold uppercase tracking-[0.12em]">Your bookings</h2>
+            <span id="bookingCountBadge" class="bg-citrus text-white text-[10px] font-semibold px-2 py-0.5 rounded-sm">0</span>
+          </div>
+          <div id="bookingList" class="mt-4 space-y-3"></div>
+        </aside>
+      </section>
+
+      <!-- ========== FAQ ACCORDION ========== -->
+      <section id="faq" class="grid grid-cols-1 lg:grid-cols-[0.9fr_1.6fr] gap-8 px-6 sm:px-10 py-12" aria-labelledby="faqTitle">
+        <div>
+          <h2 id="faqTitle" class="font-serif text-xl font-semibold uppercase tracking-[0.12em]">Good to know</h2>
+          <p class="text-xs sm:text-sm text-[#7A746D] mt-2 mb-4 leading-relaxed">
+            Still wondering about something? Send us a note through the booking form and we'll reply within a day.
+          </p>
+          <button id="faqToggleAll" type="button" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-citrus border-b border-citrus pb-0.5 hover:opacity-80 transition">
+            Open all
+          </button>
+        </div>
+
+        <div id="faqList" class="divide-y divide-[#ECECEC]">
+          <article class="faq-item">
+            <button type="button" class="faq-question w-full flex items-center justify-between gap-4 py-4 text-left font-serif text-base font-semibold uppercase tracking-[0.08em] text-ink" aria-expanded="false">
+              <span>Do I need to book a studio visit?</span>
+              <span class="faq-icon w-6 h-6 rounded-full border border-[#F5C8B4] text-citrus flex items-center justify-center text-sm shrink-0">+</span>
+            </button>
+            <div class="faq-answer text-xs sm:text-sm text-[#7A746D] pb-4 pr-8" hidden>
+              Walk-ins are always welcome, but booking means we will have tea ready and a seconds shelf set aside for you.
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-question w-full flex items-center justify-between gap-4 py-4 text-left font-serif text-base font-semibold uppercase tracking-[0.08em] text-ink" aria-expanded="false">
+              <span>What happens to the cups I make?</span>
+              <span class="faq-icon w-6 h-6 rounded-full border border-[#F5C8B4] text-citrus flex items-center justify-center text-sm shrink-0">+</span>
+            </button>
+            <div class="faq-answer text-xs sm:text-sm text-[#7A746D] pb-4 pr-8" hidden>
+              We trim, bisque-fire, glaze in your choice of citrus or chalk, and post them to your door within three weeks.
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-question w-full flex items-center justify-between gap-4 py-4 text-left font-serif text-base font-semibold uppercase tracking-[0.08em] text-ink" aria-expanded="false">
+              <span>Can I bring children?</span>
+              <span class="faq-icon w-6 h-6 rounded-full border border-[#F5C8B4] text-citrus flex items-center justify-center text-sm shrink-0">+</span>
+            </button>
+            <div class="faq-answer text-xs sm:text-sm text-[#7A746D] pb-4 pr-8" hidden>
+              Children aged 8 and above are welcome with an accompanying adult for studio visits and guided sessions.
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-question w-full flex items-center justify-between gap-4 py-4 text-left font-serif text-base font-semibold uppercase tracking-[0.08em] text-ink" aria-expanded="false">
+              <span>How do I cancel or change a booking?</span>
+              <span class="faq-icon w-6 h-6 rounded-full border border-[#F5C8B4] text-citrus flex items-center justify-center text-sm shrink-0">+</span>
+            </button>
+            <div class="faq-answer text-xs sm:text-sm text-[#7A746D] pb-4 pr-8" hidden>
+              Use the Cancel booking button beside any saved booking above, or call us at least 24 hours ahead.
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-question w-full flex items-center justify-between gap-4 py-4 text-left font-serif text-base font-semibold uppercase tracking-[0.08em] text-ink" aria-expanded="false">
+              <span>Do you ship internationally?</span>
+              <span class="faq-icon w-6 h-6 rounded-full border border-[#F5C8B4] text-citrus flex items-center justify-center text-sm shrink-0">+</span>
+            </button>
+            <div class="faq-answer text-xs sm:text-sm text-[#7A746D] pb-4 pr-8" hidden>
+              We currently ship ceramics across Sri Lanka and offer international courier quotes on request.
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] px-6 sm:px-10 py-6">
+      <p class="text-[11px] uppercase tracking-[0.16em] text-[#7A746D]">
+        © <span id="footerYear">2026</span> Citra &amp; Co. — Handmade with warmth
+      </p>
+      <ul class="flex flex-wrap gap-5 text-[11px] uppercase tracking-[0.16em] text-[#7A746D]">
+        <li><a href="shop.html" class="hover:text-citrus transition">Shop</a></li>
+        <li><a href="studio.html" class="hover:text-citrus transition">Studio</a></li>
+        <li><a href="index.html#journal" class="hover:text-citrus transition">Instagram</a></li>
+        <li><a href="index.html#about" class="hover:text-citrus transition">Privacy</a></li>
+      </ul>
+    </footer>
+  </div>
+
+  <!-- ========== SHOPPING BAG DRAWER ========== -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-ink/40 z-40" hidden></div>
+  <aside id="bagDrawer" class="fixed top-0 right-0 z-50 h-screen w-[min(420px,92vw)] bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col" aria-label="Shopping bag" aria-hidden="true">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-[#ECECEC]">
+      <h2 class="font-serif text-lg font-semibold uppercase tracking-[0.12em]">Your bag (<span id="drawerBagCount">0</span>)</h2>
+      <button id="drawerClose" type="button" class="text-2xl leading-none text-[#7A746D] hover:text-ink px-1" aria-label="Close shopping bag">×</button>
+    </div>
+
+    <div class="px-6 pt-4">
+      <p id="shippingProgressLabel" class="text-[11px] text-[#7A746D]"></p>
+      <div class="h-1.5 bg-mist rounded-full overflow-hidden mt-2">
+        <div id="shippingProgress" class="h-full bg-citrus transition-all duration-300" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div id="bagItems" class="flex-1 overflow-y-auto px-6 py-2"></div>
+
+    <p id="checkoutConfirmation" class="mx-6 mb-3 p-3 bg-[#EBF6EE] text-[#28734D] text-xs rounded border border-[#CBE7D2]" hidden></p>
+
+    <div class="px-6 py-5 border-t border-[#ECECEC]">
+      <div class="flex items-center justify-between text-sm mb-4">
+        <span class="uppercase tracking-[0.14em] text-[11px] text-[#7A746D]">Subtotal</span>
+        <strong id="bagSubtotal" class="font-serif text-xl font-semibold text-citrus">$0</strong>
+      </div>
+      <button id="checkoutButton" type="button" class="w-full bg-citrus hover:bg-[#d96d0e] text-white text-[11px] font-semibold uppercase tracking-[0.16em] py-3.5 transition">
+        Checkout
+      </button>
+      <button id="continueShoppingBtn" type="button" class="w-full mt-2 text-[10px] uppercase tracking-[0.16em] text-[#7A746D] hover:text-ink py-1.5 transition">
+        Continue shopping
+      </button>
+    </div>
+  </aside>
+
+  <!-- Back-to-top button -->
+  <button id="backToTop" type="button" class="fixed bottom-5 right-5 z-30 w-10 h-10 rounded-full bg-citrus hover:bg-[#d96d0e] text-white shadow-lg flex items-center justify-center text-sm opacity-0 pointer-events-none translate-y-2 transition-all duration-200" aria-label="Back to top">
+    ↑
+  </button>
+
+  <script src="main.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>
