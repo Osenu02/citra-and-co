@@ -13,7 +13,10 @@
   const read = (key, fallback) => {
     try {
       const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(fallback) && !Array.isArray(parsed)) return fallback;
+      return parsed ?? fallback;
     } catch {
       return fallback;
     }
@@ -318,7 +321,15 @@
   };
 
   /* Bag state & drawer */
-  let bag = read(BAG_KEY, []);
+  const sanitizeBag = (entries) =>
+    entries
+      .filter((item) => item && typeof item.id === 'string' && productMap[item.id] && Number.isInteger(item.quantity) && item.quantity > 0)
+      .map((item) => ({
+        ...item,
+        key: item.key || (item.variant ? `${item.id}::${item.variant}` : item.id)
+      }));
+
+  let bag = sanitizeBag(read(BAG_KEY, []));
 
   const updateBagCount = () => {
     const count = bag.reduce((sum, item) => sum + item.quantity, 0);
@@ -514,7 +525,7 @@
 
   window.addEventListener('storage', (event) => {
     if (event.key === BAG_KEY) {
-      bag = read(BAG_KEY, []);
+      bag = sanitizeBag(read(BAG_KEY, []));
       renderBag();
     }
   });

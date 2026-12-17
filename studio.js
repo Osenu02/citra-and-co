@@ -146,6 +146,12 @@
       } else if (!guestsInput.value || Number(guestsInput.value) < 1) {
         guestsInput.value = '1';
       }
+      ['experience', 'guests'].forEach((field) => {
+        fieldElements[field].classList.remove('border-[#b42318]');
+        fieldElements[field].classList.add('border-[#DDDDDD]');
+        const err = $(`[data-error="${field}"]`);
+        if (err) err.textContent = '';
+      });
       updateTotal();
       $('#book').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -214,8 +220,9 @@
     const notes = notesInput.value.trim();
     const todayStr = getLocalToday();
 
-    if (!/^[A-Za-z][A-Za-z\s'-]{1,}$/.test(name)) {
-      setError('name', 'Name must be at least 2 letters.');
+    const letterCount = (name.match(/[A-Za-zÀ-ÖØ-öø-ÿ]/g) || []).length;
+    if (letterCount < 2 || !/^[A-Za-zÀ-ÖØ-öø-ÿ\s'-]+$/.test(name)) {
+      setError('name', 'Name must contain at least 2 letters.');
       isValid = false;
     }
 
@@ -297,9 +304,9 @@
 
   /* 4. Render saved bookings (sorted by date) */
   const renderBookings = () => {
-    const bookings = read(BOOKINGS_KEY, []).sort((a, b) =>
-      a.date === b.date ? a.time.localeCompare(b.time) : a.date.localeCompare(b.date)
-    );
+    const bookings = read(BOOKINGS_KEY, [])
+      .filter((entry) => entry && typeof entry.date === 'string' && typeof entry.time === 'string')
+      .sort((a, b) => (a.date === b.date ? a.time.localeCompare(b.time) : a.date.localeCompare(b.date)));
     bookingCountBadge.textContent = String(bookings.length);
 
     if (!bookings.length) {
@@ -309,12 +316,14 @@
 
     bookingListEl.innerHTML = bookings
       .map((booking) => {
-        const priceLabel = booking.total === 0 ? 'Free' : `$${booking.total}`;
+        const expLabel = booking.experienceLabel || EXPERIENCES[booking.experience]?.label || booking.experience || 'Studio visit';
+        const priceVal = Number(booking.total) || 0;
+        const priceLabel = priceVal === 0 ? 'Free' : `$${priceVal}`;
         return `
           <article class="border border-[#ECECEC] bg-[#FFFEFC] p-4 rounded-sm">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A746D]">${booking.experienceLabel}</p>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A746D]">${expLabel}</p>
                 <h3 class="font-serif text-base font-semibold uppercase tracking-[0.08em] text-ink mt-0.5">${formatDisplayDate(booking.date)}</h3>
               </div>
               <span class="bg-citrus text-white text-[10px] font-semibold px-2 py-0.5 rounded-sm">${priceLabel}</span>

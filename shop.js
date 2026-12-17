@@ -23,8 +23,11 @@
     { key: 'sets', label: 'Sets' }
   ];
 
+  const sanitizeWishlist = (ids) =>
+    [...new Set(ids.filter((id) => typeof id === 'string' && PRODUCTS.some((p) => p.id === id)))];
+
   let activeCategory = 'all';
-  let wishlist = read(WISHLIST_KEY, []);
+  let wishlist = sanitizeWishlist(read(WISHLIST_KEY, []));
 
   const searchInput = $('#productSearch');
   const sortSelect = $('#productSort');
@@ -42,10 +45,13 @@
     text.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
   const highlightMatch = (text, query) => {
-    const safe = escapeHtml(text);
-    if (!query) return safe;
+    if (!query) return escapeHtml(text);
     const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return safe.replace(new RegExp(`(${escapedQuery})`, 'gi'), '<mark class="search-mark">$1</mark>');
+    const regex = new RegExp(`(${escapedQuery})`, 'gi');
+    return text
+      .split(regex)
+      .map((part, index) => (index % 2 === 1 ? `<mark class="search-mark">${escapeHtml(part)}</mark>` : escapeHtml(part)))
+      .join('');
   };
 
   /* Category buttons with item counts */
@@ -334,8 +340,19 @@
 
   window.addEventListener('storage', (event) => {
     if (event.key === WISHLIST_KEY) {
-      wishlist = read(WISHLIST_KEY, []);
+      wishlist = sanitizeWishlist(read(WISHLIST_KEY, []));
       renderProducts();
+      if (activeModalId) {
+        const wishBtn = $('#quickWishlistBtn', quickContent);
+        if (wishBtn) {
+          const savedNow = wishlist.includes(activeModalId);
+          wishBtn.textContent = savedNow ? '♥' : '♡';
+          wishBtn.setAttribute('aria-pressed', String(savedNow));
+          wishBtn.className = `w-10 h-10 border flex items-center justify-center text-base transition ${
+            savedNow ? 'bg-citrus border-citrus text-white' : 'border-[#ECECEC] text-[#7A746D] hover:border-citrus hover:text-citrus'
+          }`;
+        }
+      }
     }
   });
 
