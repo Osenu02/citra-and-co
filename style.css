@@ -475,32 +475,45 @@ main,
 
 /* Orange testimonial panel uses shared arrow buttons; the filled arrow is the next control. */
 .testimonial {
-   display: flex;
+   display: grid;
+   grid-template-columns: auto 1fr auto;
+   grid-template-rows: auto auto;
    align-items: center;
-   justify-content: space-between;
-   gap: 24px;
+   column-gap: 24px;
+   row-gap: 4px;
    background: var(--orange-soft);
    color: var(--white);
    padding: 26px 40px;
 }
 
 .quote-mark {
+   grid-column: 1;
+   grid-row: 1 / 3;
    font-family: var(--serif);
    font-size: 32px;
    line-height: 1;
 }
 
 .testimonial blockquote {
-   flex: 1;
+   grid-column: 2;
+   grid-row: 1;
    text-align: right;
 }
 
 .testimonial figcaption {
+   grid-column: 2;
+   grid-row: 2;
+   text-align: right;
    font-size: var(--fs-label);
    letter-spacing: .16em;
    text-transform: uppercase;
    opacity: .85;
    margin-top: 4px;
+}
+
+.testimonial .arrows {
+   grid-column: 3;
+   grid-row: 1 / 3;
 }
 
 /* =====================================================
@@ -1230,11 +1243,14 @@ main,
    }
 
    .testimonial {
-      flex-wrap: wrap;
+      grid-template-columns: auto 1fr;
    }
 
-   .testimonial blockquote {
-      min-width: 70%;
+   .testimonial .arrows {
+      grid-column: 2;
+      grid-row: 3;
+      justify-self: end;
+      margin-top: 6px;
    }
 
    .product-card {
