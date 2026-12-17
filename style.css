@@ -1,1284 +1,298 @@
 /* =====================================================
-   1. DESIGN TOKENS
-   Every colour, font and size is defined once here and
-   reused below, so the same thing always looks the same.
+   Citra & Co. — Custom CSS (Shapes, Illustrations & Animations)
+   Layout, spacing, colours and typography use Tailwind CSS utilities.
    ===================================================== */
+
 :root {
-   /* ---- Colours ---- */
-   --orange: #F58220;
-   /* main orange: buttons, accents, orange text */
-   --orange-dark: #d96d0e;
-   /* button hover colour */
-   --orange-soft: #de7b2a;
-   /* big orange panels (testimonial, Fresh Picks) */
-   --peach: #F5C8B4;
-   /* peach vase, peach dot */
-   --peach-pale: #FFE3D3;
-   /* pale peach (Details button, product circle) */
-   --mist: #EBEFEF;
-   /* pale blue-grey panels */
-   --light-grey: #F4F4F4;
-   /* light grey panels */
-   --ink: #1D1B19;
-   /* near-black headings */
-   --grey: #7A746D;
-   /* grey body text and small labels */
-   --border: #ECECEC;
-   /* thin card borders */
-   --white: #FFFFFF;
-
-   /* ---- Font families ---- */
-   --serif: "Cormorant Garamond", Georgia, serif;
-   /* headings and big numbers */
-   --sans: "Inter", Arial, sans-serif;
-   /* all other text */
-
-   /* ---- Font sizes (same size = same job everywhere) ---- */
-   --fs-title: 34px;
-   /* page title (h1) */
-   --fs-head: 20px;
-   /* small uppercase serif headings */
-   --fs-num: 30px;
-   /* big serif numbers (12k+, $0, 100%) */
-   --fs-body: 14px;
-   /* normal paragraph text */
-   --fs-label: 11px;
-   /* tiny uppercase labels, nav, buttons */
+  --citrus: #F58220;
+  --citrus-dark: #d96d0e;
+  --citrus-soft: #de7b2a;
+  --peach: #F5C8B4;
+  --peach-pale: #FFE3D3;
+  --mist: #EBEFEF;
+  --sand: #F1EEE9;
+  --light: #F4F4F4;
+  --ink: #1D1B19;
+  --grey: #7A746D;
+  --border: #ECECEC;
 }
 
-/* =====================================================
-   2. RESET & BASE STYLES
-   ===================================================== */
-*,
-*::before,
-*::after {
-   box-sizing: border-box;
-   margin: 0;
-   padding: 0;
-}
-
-/* Smooth section jumps for the navigation links. */
 html {
-   scroll-behavior: smooth;
-   scroll-padding-top: 18px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
 }
 
-/* box-sizing: padding stays inside width */
-body {
-   font-family: var(--sans);
-   font-size: var(--fs-body);
-   line-height: 1.7;
-   color: var(--ink);
-   background: #F1EEE9;
-}
-
-ul {
-   list-style: none;
-}
-
-a {
-   color: inherit;
-   text-decoration: none;
-}
-
-/* The white page in the middle, 1100px wide */
-.site-header,
-main,
-.site-footer {
-   max-width: 1200px;
-   margin: 0 auto;
-   background: var(--white);
-}
-
-/* Hidden label text, still read by screen readers (accessibility) */
-.visually-hidden {
-   position: absolute;
-   width: 1px;
-   height: 1px;
-   overflow: hidden;
-   clip: rect(0 0 0 0);
-}
-
-/* Visible outline when using the keyboard (accessibility) */
+/* Custom focus ring for keyboard accessibility */
 :focus-visible {
-   outline: 2px solid var(--orange);
-   outline-offset: 2px;
+  outline: 2px solid var(--citrus);
+  outline-offset: 2px;
 }
 
 /* =====================================================
-   3. REUSABLE TEXT STYLES
+   SCROLL REVEAL & INTERACTION ANIMATIONS
    ===================================================== */
-.orange-text {
-   color: var(--orange);
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.grey-text {
-   color: var(--grey);
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.white-text {
-   color: var(--white);
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
 }
 
-/* Tiny uppercase labels with wide letter spacing */
-.label {
-   font-size: var(--fs-label);
-   letter-spacing: .16em;
-   text-transform: uppercase;
-   font-weight: 500;
+.is-shaking {
+  animation: shake 0.35s ease-in-out;
 }
 
-/* Small uppercase serif headings (Our signature collection, Small rituals, ...) */
-.small-heading {
-   font-family: var(--serif);
-   font-size: var(--fs-head);
-   font-weight: 600;
-   letter-spacing: .12em;
-   text-transform: uppercase;
-   line-height: 1.4;
+/* Search highlight mark */
+mark.search-mark {
+  background: var(--peach-pale);
+  color: var(--ink);
+  padding: 0 2px;
+  border-radius: 2px;
 }
 
-.body-text {
-   font-size: var(--fs-body);
-   color: var(--grey);
+/* Range slider accent */
+input[type="range"].citrus-range {
+  accent-color: var(--citrus);
 }
 
 /* =====================================================
-   4. REUSABLE BUTTONS
+   CSS ILLUSTRATIONS & REUSABLE STILL-LIFE SHAPES
    ===================================================== */
-/* Main button: solid orange rectangle with white uppercase text */
-.btn {
-   display: inline-block;
-   background: var(--orange);
-   color: var(--white);
-   font-size: var(--fs-label);
-   font-weight: 600;
-   letter-spacing: .16em;
-   text-transform: uppercase;
-   padding: 13px 28px;
-   transition: background .2s, transform .2s;
-   /* smooth colour change on hover */
+.hero-gradient {
+  background: linear-gradient(110deg, #F1EEEA 0%, #EEEAE6 58%, #F0EDE9 100%);
 }
 
-.btn:hover {
-   background: var(--orange-dark);
-   transform: translateY(-2px);
+.journal-gradient {
+  background: linear-gradient(135deg, #F69D4E 0%, #F58220 55%, #DE7B2A 100%);
 }
 
-/* Soft button: pale peach background with orange text (the "Details" button) */
-.btn-soft {
-   background: var(--peach-pale);
-   color: var(--orange);
-   padding: 10px 18px;
+/* Whole orange sphere */
+.shape-orange {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFB56B 0%, #F58220 52%, #D96408 100%);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.14);
+  transition: width 0.35s ease, height 0.35s ease, background 0.35s ease, filter 0.35s ease, transform 0.35s ease;
 }
 
-.btn-soft:hover {
-   background: #FFD2B8;
+/* Striped citrus slice */
+.shape-slice {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #FFF8F0 0 14%, transparent 15%),
+    repeating-conic-gradient(from 0deg, #FFA959 0deg 28deg, #FFF5EB 28deg 36deg);
+  border: 4px solid var(--citrus);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.08);
 }
 
-/* Arrow buttons: small rectangle, white outline, white text */
-.arrow-btn {
-   width: 28px;
-   height: 22px;
-   border: 1px solid var(--white);
-   background: transparent;
-   color: var(--white);
-   font-size: 11px;
-   cursor: pointer;
-   transition: background .2s, color .2s, transform .2s;
+.shape-half-slice {
+  border-radius: 999px 999px 0 0;
+  background:
+    repeating-conic-gradient(from 270deg at 50% 100%, #FFA959 0deg 24deg, #FFF5EB 24deg 32deg);
+  border: 4px solid var(--citrus);
+  border-bottom: 4px solid #FFF5EB;
 }
 
-.arrow-btn:hover {
-   transform: translateY(-1px);
+/* Hero still-life stage */
+.hero-vase-tall {
+  border-radius: 42% 42% 38% 38% / 22% 22% 65% 65%;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #ECE8E2 65%, #DCD6CE 100%);
+  box-shadow: 0 18px 32px rgba(29, 27, 25, 0.12);
 }
 
-.arrow-filled {
-   background: var(--white);
-   color: var(--orange);
+.hero-vase-peach {
+  border-radius: 10px 10px 14px 14px;
+  background: linear-gradient(125deg, #F8D5C4 0%, #EBA98B 100%);
+  box-shadow: 0 12px 22px rgba(29, 27, 25, 0.1);
+  transition: background 0.35s ease;
+}
+
+.hero-vase-peach.finish-terracotta {
+  background: linear-gradient(125deg, #F5A362 0%, #DE6B20 100%);
 }
 
-/* the filled "next" arrow */
-.arrow-round {
-   width: 22px;
-   height: 22px;
-   border-radius: 50%;
+.hero-vase-peach.finish-peach {
+  background: linear-gradient(125deg, #FCD8C6 0%, #F5B89A 100%);
+}
+
+.hero-vase-peach.finish-mist {
+  background: linear-gradient(125deg, #F3F5F5 0%, #CFD6D6 100%);
 }
 
-/* round version (Fresh picks) */
-.arrows {
-   display: flex;
-   gap: 6px;
+/* Ceramic product silhouettes used across Home, Shop, Quick-View & Bag */
+.ceramic-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* =====================================================
-   5. REUSABLE SHAPES (circles used as pictures)
-   ===================================================== */
-/* Orange fruit: a circle (border-radius 50%) with a light-to-dark gradient */
-.orange {
-   position: absolute;
-   border-radius: 50%;
-   background: radial-gradient(circle at 35% 30%, #FFA04D, #E8690F 70%);
-   box-shadow: 0 8px 12px rgba(0, 0, 0, .12);
-}
-
-/* Orange slice: a circle with diagonal stripes and an orange rim */
-.slice {
-   position: absolute;
-   width: 60px;
-   height: 60px;
-   border-radius: 50%;
-   background: repeating-linear-gradient(45deg, #FFB066 0 5px, var(--white) 5px 9px);
-   border: 4px solid var(--orange);
-}
-
-/* =====================================================
-   SECTION 1: HEADER
-   ===================================================== */
-/* Flexbox row: logo left, nav middle, actions right */
-.header-bar {
-   display: flex;
-   align-items: center;
-   justify-content: space-between;
-   gap: 16px;
-   flex-wrap: wrap;
-   padding: 22px 40px;
-}
-
-.logo {
-   display: flex;
-   align-items: center;
-   gap: 10px;
-}
-
-.logo-mark {
-   background: var(--orange);
-   color: var(--white);
-   font-family: var(--serif);
-   font-size: 16px;
-   font-weight: 600;
-   padding: 7px 11px;
-}
-
-/* orange square */
-.logo-text {
-   font-family: var(--serif);
-   font-size: 12px;
-   font-weight: 600;
-   letter-spacing: .2em;
-   line-height: 1.2;
-}
-
-.logo-text em {
-   font-style: normal;
-   color: var(--orange);
-}
-
-.nav-links {
-   display: flex;
-   gap: 24px;
-   flex-wrap: wrap;
-}
-
-.nav-links a {
-   font-size: var(--fs-label);
-   letter-spacing: .16em;
-   text-transform: uppercase;
-   color: var(--grey);
-   transition: color .2s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-   color: var(--ink);
-}
-
-/* current/hovered link turns dark */
-
-.header-actions {
-   display: flex;
-   align-items: center;
-   gap: 16px;
-}
-
-.sign-in {
-   font-size: var(--fs-label);
-   letter-spacing: .16em;
-   text-transform: uppercase;
-   color: var(--grey);
-}
-
-/* Rounded "Bag" button: pill shape (border-radius 999px), light orange outline */
-.bag-btn {
-   display: inline-flex;
-   align-items: center;
-   gap: 6px;
-   border: 1px solid #F7C9A0;
-   border-radius: 999px;
-   color: var(--orange);
-   font-size: var(--fs-label);
-   letter-spacing: .12em;
-   text-transform: uppercase;
-   padding: 5px 14px;
-   transition: background .2s;
-}
-
-.bag-btn:hover {
-   background: #FFF3EA;
-}
-
-.bag-dot {
-   width: 8px;
-   height: 8px;
-   border-radius: 50%;
-   background: var(--orange);
-}
-
-/* small orange circle */
-
-/* Page title: big serif, uppercase, wide letter spacing */
-.page-title {
-   font-family: var(--serif);
-   font-size: var(--fs-title);
-   font-weight: 600;
-   letter-spacing: .1em;
-   text-transform: uppercase;
-   line-height: 1.25;
-   padding: 34px 40px 28px;
-}
-
-/* =====================================================
-   SECTION 2: HERO
-   ===================================================== */
-/* Grid: two equal columns. Soft diagonal gradient background */
-.hero {
-   display: grid;
-   grid-template-columns: .9fr 1.1fr;
-   min-height: 400px;
-   background: linear-gradient(110deg, #F1EEEA, #EEEAE6 58%, #F0EDE9);
-}
-
-.hero-text {
-   display: flex;
-   flex-direction: column;
-   align-items: flex-start;
-   justify-content: center;
-   padding: 52px 44px 52px 56px;
-   max-width: 560px;
-}
-
-.hero-intro {
-   color: var(--grey);
-   margin-bottom: 14px;
-   font-size: 16px;
-   line-height: 1.8;
-}
-
-.hero .small-heading {
-   margin: 34px 0 12px;
-   font-size: 20px;
-   letter-spacing: .13em;
-}
-
-.finishes {
-   display: flex;
-   align-items: center;
-   gap: 5px;
-   font-size: 11px;
-   color: var(--grey);
-}
-
-.dot {
-   width: 12px;
-   height: 12px;
-   border-radius: 50%;
-}
-
-/* tiny colour circles */
-.dot-1 {
-   background: var(--orange);
-}
-
-.dot-2 {
-   background: #FBB277;
-}
-
-.dot-3 {
-   background: var(--peach);
-}
-
-.hero-copy {
-   color: var(--grey);
-   margin: 18px 0 28px;
-}
-
-/* Photo area: the warm overlay keeps the royalty-free still life in the page palette. */
-.hero-art {
-   position: relative;
-   overflow: hidden;
-   min-height: 400px;
-   background: var(--peach-pale);
-}
-
-.hero-art img {
-   position: absolute;
-   top: 0;
-   right: 0;
-   bottom: 0;
-   left: 0;
-   width: 100%;
-   height: 100%;
-   object-fit: cover;
-   object-position: center 54%;
-}
-
-.hero-art::after {
-   content: "";
-   position: absolute;
-   top: 0;
-   right: 0;
-   bottom: 0;
-   left: 0;
-   background: linear-gradient(90deg, rgba(29, 27, 25, .08), transparent 42%, rgba(245, 200, 180, .12));
-   pointer-events: none;
-}
-
-/* =====================================================
-   SECTION 3: STATS & TESTIMONIAL
-   ===================================================== */
-.stats-bar {
-   display: grid;
-   grid-template-columns: 1fr 2fr;
-}
-
-/* left narrower, right wider */
-.stats {
-   display: flex;
-   align-items: center;
-   gap: 40px;
-   background: var(--light-grey);
-   padding: 30px 40px;
-}
-
-.stats div {
-   display: flex;
-   flex-direction: column;
-}
-
-/* Large statistic font size comes from --fs-num; orange draws attention to the numbers. */
-.stat-number {
-   font-family: var(--serif);
-   font-size: var(--fs-num);
-   font-weight: 600;
-   color: var(--orange);
-   line-height: 1.1;
-}
-
-/* Orange testimonial panel uses shared arrow buttons; the filled arrow is the next control. */
-.testimonial {
-   display: grid;
-   grid-template-columns: auto 1fr auto;
-   grid-template-rows: auto auto;
-   align-items: center;
-   column-gap: 24px;
-   row-gap: 4px;
-   background: var(--orange-soft);
-   color: var(--white);
-   padding: 26px 40px;
-}
-
-.quote-mark {
-   grid-column: 1;
-   grid-row: 1 / 3;
-   font-family: var(--serif);
-   font-size: 32px;
-   line-height: 1;
-}
-
-.testimonial blockquote {
-   grid-column: 2;
-   grid-row: 1;
-   text-align: right;
-}
-
-.testimonial figcaption {
-   grid-column: 2;
-   grid-row: 2;
-   text-align: right;
-   font-size: var(--fs-label);
-   letter-spacing: .16em;
-   text-transform: uppercase;
-   opacity: .85;
-   margin-top: 4px;
-}
-
-.testimonial .arrows {
-   grid-column: 3;
-   grid-row: 1 / 3;
-}
-
-/* =====================================================
-   SECTION 4: COLLECTIONS
-   ===================================================== */
-.collections {
-   display: grid;
-   grid-template-columns: repeat(3, 1fr);
-   margin-top: 56px;
-   min-height: 300px;
-}
-
-/* 3 equal columns */
-.col {
-   position: relative;
-   padding: 30px;
-}
-
-/* Keep each collection panel equal in height when its copy wraps. */
-.collections > .col {
-   min-height: 300px;
-}
-
-/* Column 1 */
-/* The circles and slices are CSS shapes; their orange colors come from the shared shape styles. */
-.col-image {
-   background: var(--mist);
-   overflow: hidden;
-}
-
-.col-image img {
-   display: block;
-   width: 100%;
-   height: 300px;
-   object-fit: cover;
-}
-
-.slice-big-a {
-   top: 40px;
-   left: 38%;
-   width: 90px;
-   height: 90px;
-}
-
-.slice-big-b {
-   top: 95px;
-   left: 18%;
-   width: 80px;
-   height: 80px;
-}
-
-.sphere {
-   position: absolute;
-   left: 15%;
-   bottom: 30px;
-   width: 50px;
-   height: 50px;
-   border-radius: 50%;
-   background: radial-gradient(circle at 35% 30%, #FFF, #DDD);
-}
-
-/* white ball */
-
-/* Column 2 */
-.col-rituals {
-   background: var(--light-grey);
-   text-align: center;
-}
-
-/* Small supporting text uses a compact 11px font and the muted grey text color. */
-.col-text {
-   color: var(--grey);
-   margin: 16px 0;
-   font-size: 11px;
-}
-
-.items-card {
-   display: flex;
-   justify-content: space-around;
-   align-items: flex-end;
-   background: var(--white);
-   border-radius: 4px;
-   padding: 22px 16px;
-}
-
-.items-card div {
-   display: flex;
-   flex-direction: column;
-   align-items: center;
-   gap: 6px;
-}
-
-.item {
-   display: block;
-   background: #E5E1DC;
-}
-
-.item-cup {
-   width: 18px;
-   height: 24px;
-   border-radius: 2px;
-}
-
-/* small rectangle */
-.item-dish {
-   width: 38px;
-   height: 16px;
-   border-radius: 0 0 38px 38px;
-   background: #F0EEEB;
-}
-
-/* half circle */
-.item-candle {
-   width: 20px;
-   height: 34px;
-   border-radius: 2px;
-   background: linear-gradient(#F3BFA6, #F9D6C4);
-}
-
-.page-dots {
-   display: flex;
-   justify-content: center;
-   gap: 6px;
-   margin-top: 16px;
-}
-
-.page-dots span {
-   width: 6px;
-   height: 6px;
-   border-radius: 50%;
-   border: 1px solid #CCC;
-}
-
-.page-dots .on {
-   background: var(--orange);
-   border-color: var(--orange);
-}
-
-/* active dot */
-
-/* Column 3 */
-/* Fresh Picks is an orange panel with a large round fruit shape and round arrow buttons. */
-.col-fresh {
-   display: flex;
-   flex-direction: column;
-   justify-content: space-between;
-   background: var(--orange-soft);
-}
-
-.big-orange {
-   width: 170px;
-   height: 170px;
-   margin: 0 auto;
-   border-radius: 50%;
-   background: radial-gradient(circle at 35% 30%, #FFB26B, #F07A18 70%);
-   box-shadow: 0 20px 20px rgba(0, 0, 0, .12);
-}
-
-/* =====================================================
-   SECTION 5: CRAFTED SLOWLY
-   ===================================================== */
-.crafted {
-   display: grid;
-   grid-template-columns: 1fr 1.6fr;
-   align-items: center;
-   gap: 40px;
-   padding: 52px 40px;
-}
-
-.crafted .body-text {
-   margin-top: 8px;
-}
-
-.since {
-   font-family: var(--serif);
-   font-style: italic;
-   color: var(--grey);
-   margin-top: 10px;
-}
-
-.feature-cards {
-   display: grid;
-   grid-template-columns: repeat(3, 1fr);
-   gap: 14px;
-}
-
-.feature-cards li {
-   display: flex;
-   flex-direction: column;
-   gap: 4px;
-   text-align: center;
-   border: 1px solid var(--border);
-   border-radius: 6px;
-   padding: 24px 12px;
-   background: #FFFEFC;
-   transition: transform .2s, box-shadow .2s;
-}
-
-.feature-cards li:hover {
-   transform: translateY(-4px);
-   box-shadow: 0 12px 24px rgba(29, 27, 25, .08);
-}
-
-/* thin bordered card */
-.feature-cards .highlight {
-   border-color: #F7B98A;
-   box-shadow: 0 0 24px rgba(245, 130, 32, .15);
-}
-
-/* first card: orange border + soft glow */
-/* Card figures use the shared large-number size and orange accent color. */
-.card-number {
-   font-family: var(--serif);
-   font-size: var(--fs-num);
-   font-weight: 600;
-   color: var(--orange);
-}
-
-.feature-cards small {
-   font-size: 11px;
-   color: var(--grey);
-}
-
-/* =====================================================
-   SECTION 6: SHOP / STUDIO PICK
-   ===================================================== */
-.shop {
-   display: grid;
-   grid-template-columns: 1.1fr 1fr;
-   align-items: center;
-   gap: 36px;
-   background: var(--mist);
-   padding: 42px;
-}
-
-.shop-images {
-   display: flex;
-   align-items: center;
-   gap: 32px;
-}
-
-.shop-images figure {
-   position: relative;
-   min-height: 150px;
-}
-
-.fig-bowl {
-   flex: 1.3;
-}
-
-.fig-stems {
-   flex: 1;
-}
-
-.tag {
-   position: absolute;
-   top: -30px;
-   left: 0;
-   background: var(--white);
-   font-size: var(--fs-label);
-   letter-spacing: .1em;
-   text-transform: uppercase;
-   padding: 2px 8px;
-}
-
-/* small white label */
-.bowl {
-   margin-top: 60px;
-   height: 60px;
-   border-radius: 0 0 100px 100px;
-   background: linear-gradient(#FFF, #E6E4E1);
-   box-shadow: 0 12px 16px rgba(0, 0, 0, .08);
-}
-
-/* half circle bowl */
-.orange-d {
-   width: 30px;
-   height: 30px;
-   right: -10px;
-   bottom: 6px;
-}
-
-.block {
-   width: 54px;
-   height: 54px;
-   margin: 50px auto 0;
-   background: var(--white);
-   box-shadow: 0 6px 10px rgba(0, 0, 0, .08);
-}
-
-/* white square */
-
-/* White card with big soft shadow */
-.product-card {
-   display: flex;
-   gap: 12px;
-   background: var(--white);
-   border-radius: 10px;
-   padding: 22px;
-   box-shadow: 0 16px 36px rgba(0, 0, 0, .1);
-}
-
-.product-main {
-   flex: 1;
-}
-
-.product-head {
-   display: flex;
-   justify-content: space-between;
-}
-
-/* The rating is a small 11px line in the same orange used for buttons and accents. */
-.rating {
-   font-size: 11px;
-   font-weight: 600;
-   color: var(--orange);
-}
-
-.product-img {
-   overflow: hidden;
-   width: 110px;
-   height: 110px;
-   margin: 18px auto;
-   border-radius: 50%;
-   background: var(--peach-pale);
-}
-
-.product-img img {
-   display: block;
-   width: 100%;
-   height: 100%;
-   object-fit: cover;
-}
-
-/* peach circle */
-.bud {
-   width: 28px;
-   height: 46px;
-   border-radius: 14px;
-   background: linear-gradient(90deg, #D9A07A, #ECC4A3);
-}
-
-/* small vase inside */
-.product-desc {
-   font-size: 11px;
-   color: var(--grey);
-}
-
-/* Details uses the pale peach button style; Add uses the solid orange shared button style. */
-.product-btns {
-   display: flex;
-   justify-content: space-between;
-   margin-top: 14px;
-}
-
-.swatches {
-   display: flex;
-   flex-direction: column;
-   gap: 6px;
-   border: 1px solid #EEE;
-   border-radius: 6px;
-   padding: 6px;
-}
-
-/* swatch column */
-.swatches li {
-   width: 18px;
-   height: 22px;
-   border-radius: 3px;
-}
-
-.swatch-peach-pale { background: #FDE3D3; }
-.swatch-peach { background: #F5C8B4; }
-.swatch-mist { background: #E7EEEE; }
-.swatch-stone { background: #EBEBE6; }
-.swatch-apricot { background: #FFD0A8; }
-
-/* =====================================================
-   SECTION 7: JOURNAL & SHOP THE LOOK
-   ===================================================== */
-.journal {
-   display: grid;
-   grid-template-columns: repeat(3, 1fr);
-   margin-top: 56px;
-}
-
-.journal-panel {
-   background: linear-gradient(135deg, #FF9338, #FFB06A);
-   color: var(--white);
-   padding: 38px 30px;
-}
-
-/* orange gradient */
-.journal-panel h2 {
-   font-family: var(--serif);
-   font-size: var(--fs-head);
-   font-weight: 600;
-   letter-spacing: .15em;
-   text-transform: uppercase;
-   margin-bottom: 12px;
-}
-
-.links {
-   display: flex;
-   gap: 18px;
-   margin-top: 16px;
-}
-
-.links a {
-   font-size: var(--fs-label);
-   letter-spacing: .16em;
-   text-transform: uppercase;
-   border-bottom: 1px solid var(--white);
-   padding-bottom: 2px;
-}
-
-/* underlined links */
-.journal-article {
-   padding: 30px;
-}
-
-.journal-article h3 {
-   margin: 6px 0 10px;
-}
-
-.journal-article h4 {
-   margin: 14px 0 4px;
-}
-
-.look {
-   background: var(--mist);
-   padding: 30px;
-   text-align: center;
-}
-
-.look .small-heading {
-   margin-bottom: 16px;
-}
-
-.look-card {
-   background: var(--white);
-   padding: 12px;
-}
-
-.look-head {
-   display: flex;
-   justify-content: space-between;
-   align-items: center;
-}
-
-/* Compact price label: small font size, orange background, white text. */
-.price {
-   background: var(--orange);
-   color: var(--white);
-   font-size: var(--fs-label);
-   padding: 1px 6px;
-}
-
-/* small orange price tag */
-.look-img {
-   position: relative;
-   height: 80px;
-   margin-top: 10px;
-   background: #F6F6F5;
-}
-
-.bottle {
-   position: absolute;
-   left: 12%;
-   bottom: 8px;
-   width: 14px;
-   height: 50px;
-   border-radius: 3px;
-   background: #E5E1DC;
-}
-
-.orange-e {
-   width: 24px;
-   height: 24px;
-   left: 48%;
-   bottom: 8px;
-}
-
-.slice-small {
-   right: 8%;
-   bottom: 8px;
-   width: 40px;
-   height: 40px;
-}
-
-/* =====================================================
-   SECTION 8: STUDIO & NEWSLETTER
-   ===================================================== */
-.studio {
-   display: grid;
-   grid-template-columns: 1fr 1.4fr;
-   align-items: center;
-   gap: 40px;
-   margin-top: 28px;
-   padding: 36px 40px;
-}
-
-.studio .label {
-   margin: 4px 0 12px;
-}
-
-.studio .body-text {
-   margin-bottom: 20px;
-}
-
-.newsletter {
-   display: flex;
-   justify-content: space-between;
-   align-items: center;
-   gap: 16px;
-   background: var(--mist);
-   padding: 28px;
-}
-
-.newsletter .body-text {
-   margin: 6px 0 14px;
-}
-
-.news-form {
-   display: flex;
-   max-width: 330px;
-}
-
-/* Email input uses a small readable font; Join is a white-on-orange submit button. */
-.news-form input {
-   flex: 1;
-   min-width: 0;
-   border: 1px solid #DDD;
-   border-right: 0;
-   padding: 9px 12px;
-   font: inherit;
-   font-size: 11px;
-}
-
-/* white email box */
-.news-form button {
-   background: var(--orange);
-   color: var(--white);
-   border: 0;
-   padding: 0 20px;
-   font-size: var(--fs-label);
-   font-weight: 600;
-   letter-spacing: .16em;
-   text-transform: uppercase;
-   cursor: pointer;
-   transition: background .2s;
-}
-
-/* orange Join button */
-.news-form button:hover {
-   background: var(--orange-dark);
-}
-
-.sprig {
-   display: grid;
-   place-items: center;
-   width: 58px;
-   height: 110px;
-   flex-shrink: 0;
-   color: var(--orange);
-   font-family: var(--serif);
-   font-size: 78px;
-   line-height: 1;
-   opacity: .72;
-   transform: rotate(-18deg);
-}
-
-/* =====================================================
-   SECTION 9: FOOTER
-   ===================================================== */
-/* Footer links inherit the small label font and grey color, turning orange on hover. */
-.site-footer {
-   display: flex;
-   justify-content: space-between;
-   align-items: center;
-   flex-wrap: wrap;
-   gap: 10px;
-   border-top: 1px solid #E5E5E5;
-   padding: 20px 40px;
-}
-
-/* top border line */
-.site-footer ul {
-   display: flex;
-   gap: 20px;
-}
-
-.site-footer a:hover {
-   color: var(--orange);
-}
-
-/* =====================================================
-   RESPONSIVE: phones and small screens
-   Below 800px, every multi-column layout becomes 1 column
-   ===================================================== */
-@media (max-width: 800px) {
-
-   .hero,
-   .stats-bar,
-   .collections,
-   .crafted,
-   .shop,
-   .journal,
-   .studio {
-      grid-template-columns: 1fr;
-   }
-
-   .hero-art {
-      min-height: 390px;
-   }
-
-   .col {
-      min-height: 240px;
-   }
-
-   .feature-cards {
-      grid-template-columns: 1fr;
-   }
-
-   .shop-images {
-      padding-top: 32px;
-   }
-
-   .newsletter {
-      flex-direction: column;
-      align-items: flex-start;
-   }
-
-   .sprig {
-      display: none;
-   }
-}
-
-/* Tablet and phone spacing: keep navigation and feature groups comfortable. */
-@media (max-width: 600px) {
-   .header-bar {
-      justify-content: center;
-      padding: 20px 22px;
-   }
-
-   .header-bar nav {
-      order: 3;
-      width: 100%;
-   }
-
-   .nav-links {
-      justify-content: center;
-      gap: 12px 18px;
-   }
-
-   .header-actions {
-      margin-left: auto;
-   }
-
-   .page-title {
-      padding: 30px 24px 26px;
-      font-size: 30px;
-      letter-spacing: .06em;
-   }
-
-   .hero-text {
-      padding: 38px 26px 42px;
-   }
-
-   .hero-art {
-      min-height: 320px;
-   }
-
-   .stats {
-      justify-content: space-around;
-      gap: 18px;
-      padding: 24px 20px;
-   }
-
-   .testimonial {
-      gap: 14px;
-      padding: 22px 20px;
-   }
-
-   .collections {
-      margin-top: 32px;
-   }
-
-   .crafted,
-   .shop,
-   .studio {
-      padding: 34px 24px;
-   }
-
-   .feature-cards {
-      gap: 10px;
-   }
-
-   .shop-images {
-      gap: 20px;
-   }
-
-   .product-btns {
-      gap: 10px;
-      flex-wrap: wrap;
-   }
-
-   .journal {
-      margin-top: 28px;
-   }
-
-   .site-footer {
-      justify-content: center;
-      text-align: center;
-      padding: 20px 24px;
-   }
-}
-
-/* Narrow phones: stack compact product and form controls without overflow. */
-@media (max-width: 380px) {
-   .header-actions {
-      margin: 0;
-   }
-
-   .page-title {
-      font-size: 26px;
-   }
-
-   .testimonial {
-      grid-template-columns: auto 1fr;
-   }
-
-   .testimonial .arrows {
-      grid-column: 2;
-      grid-row: 3;
-      justify-self: end;
-      margin-top: 6px;
-   }
-
-   .product-card {
-      padding: 14px;
-   }
-
-   .news-form {
-      width: 100%;
-   }
-
-   .site-footer ul {
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px 16px;
-   }
-}
-
-/* Honour reduced-motion preferences while preserving hover and anchor states. */
+.art-bud-vase {
+  width: 56px;
+  height: 82px;
+  border-radius: 26px 26px 22px 22px;
+  background: linear-gradient(120deg, #EAB996 0%, #CC8A5E 100%);
+  box-shadow: inset 6px 0 12px rgba(255, 255, 255, 0.35), 0 10px 18px rgba(0, 0, 0, 0.12);
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+.art-bud-vase::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 16px;
+  border-radius: 4px 4px 0 0;
+  background: inherit;
+}
+
+.art-moon-vase {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #ECE9E4 70%, #DAD5CE 100%);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.art-moon-vase::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 12px;
+  border-radius: 3px;
+  background: #EFECE7;
+}
+
+.art-column-vase {
+  width: 48px;
+  height: 92px;
+  border-radius: 8px 8px 12px 12px;
+  background: linear-gradient(120deg, #FADAC8 0%, #EAB396 100%);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+}
+
+.art-fruit-bowl {
+  width: 112px;
+  height: 54px;
+  border-radius: 6px 6px 64px 64px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E6E2DC 100%);
+  box-shadow: 0 14px 20px rgba(0, 0, 0, 0.09);
+  position: relative;
+}
+
+.art-morning-cup {
+  width: 56px;
+  height: 62px;
+  border-radius: 6px 6px 20px 20px;
+  background: linear-gradient(120deg, #FFFFFF 0%, #E4E2DD 100%);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.09);
+  position: relative;
+}
+
+.art-morning-cup::after {
+  content: "";
+  position: absolute;
+  right: -13px;
+  top: 14px;
+  width: 14px;
+  height: 26px;
+  border: 4px solid #E8E5E0;
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+}
+
+.art-trinket-dish {
+  width: 92px;
+  height: 30px;
+  border-radius: 8px 8px 46px 46px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #EBE7E1 100%);
+  box-shadow: 0 10px 16px rgba(0, 0, 0, 0.09);
+}
+
+.art-candle {
+  width: 54px;
+  height: 68px;
+  border-radius: 6px 6px 10px 10px;
+  background: linear-gradient(135deg, #FCE3D2 0%, #F2B28A 100%);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.art-candle::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 10px;
+  background: #4A3B31;
+}
+
+.art-tin {
+  width: 68px;
+  height: 46px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #F5C8B4 0%, #E08F63 100%);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.art-tin::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 4px;
+  right: 4px;
+  height: 8px;
+  border-radius: 4px;
+  background: #FCE5D7;
+}
+
+.art-pampas {
+  width: 54px;
+  height: 88px;
+  border-radius: 24px 24px 12px 12px;
+  background: linear-gradient(135deg, #F9E5D8 0%, #DFB599 100%);
+  position: relative;
+}
+
+.art-olive {
+  width: 64px;
+  height: 76px;
+  border-radius: 50% 50% 38% 38%;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #E8E5DF 75%);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.09);
+  position: relative;
+}
+
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
-   html {
-      scroll-behavior: auto;
-   }
+  html {
+    scroll-behavior: auto;
+  }
 
-   *,
-   *::before,
-   *::after {
-      transition-duration: .01ms !important;
-      animation-duration: .01ms !important;
-      animation-iteration-count: 1 !important;
-   }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
