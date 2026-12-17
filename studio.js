@@ -51,20 +51,26 @@
     }
 
     $$('#hoursList li').forEach((row) => {
+      const labelSpan = row.querySelector('span:first-child');
+      const existingPill = labelSpan?.querySelector('.today-pill');
       if (Number(row.dataset.day) === day) {
-        row.classList.add('font-semibold');
-        const labelSpan = row.querySelector('span:first-child');
-        if (labelSpan && !labelSpan.querySelector('.today-pill')) {
+        row.classList.remove('text-[#7A746D]');
+        row.classList.add('text-ink', 'font-semibold', 'bg-[#FFF6EE]', 'px-2', '-mx-2', 'rounded');
+        if (labelSpan && !existingPill) {
           labelSpan.insertAdjacentHTML(
             'beforeend',
             ' <span class="today-pill ml-1.5 bg-[#FFE3D3] text-citrus text-[9px] font-semibold uppercase tracking-[0.14em] px-1.5 py-0.5 rounded-sm">Today</span>'
           );
         }
+      } else {
+        row.classList.remove('font-semibold', 'bg-[#FFF6EE]', 'px-2', '-mx-2', 'rounded');
+        if (existingPill) existingPill.remove();
       }
     });
   };
 
   renderOpeningStatus();
+  setInterval(renderOpeningStatus, 60000);
 
   /* Form elements */
   const form = $('#bookingForm');
@@ -130,11 +136,27 @@
   };
 
   dateInput.addEventListener('change', syncTimeAvailability);
+  syncTimeAvailability();
 
   /* 300-character message counter */
   notesInput.addEventListener('input', () => {
     notesCounter.textContent = `${notesInput.value.length} / 300`;
   });
+
+  /* Sync active experience card styling */
+  const syncExperienceCards = () => {
+    const selected = experienceSelect.value;
+    $$('.experience-card').forEach((card) => {
+      const isSelected = card.dataset.experience === selected;
+      card.classList.toggle('border-citrus', isSelected);
+      card.classList.toggle('bg-[#FFFEFC]', isSelected);
+      card.classList.toggle('shadow-sm', isSelected);
+      card.classList.toggle('border-[#ECECEC]', !isSelected);
+      card.classList.toggle('bg-white', !isSelected);
+    });
+  };
+
+  experienceSelect.addEventListener('change', syncExperienceCards);
 
   /* 2. Experience cards prefill form & scroll smoothly */
   $$('.experience-card').forEach((card) => {
@@ -152,6 +174,7 @@
         const err = $(`[data-error="${field}"]`);
         if (err) err.textContent = '';
       });
+      syncExperienceCards();
       updateTotal();
       $('#book').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -187,6 +210,17 @@
     }
     if (errorEl) errorEl.textContent = message;
   };
+
+  Object.entries(fieldElements).forEach(([field, el]) => {
+    const clearSingle = () => {
+      el.classList.remove('border-[#b42318]');
+      el.classList.add('border-[#DDDDDD]');
+      const err = $(`[data-error="${field}"]`);
+      if (err) err.textContent = '';
+    };
+    el.addEventListener('input', clearSingle);
+    el.addEventListener('change', clearSingle);
+  });
 
   const formatDisplayDate = (isoDate) => {
     const [year, month, day] = isoDate.split('-').map(Number);
@@ -310,7 +344,17 @@
     bookingCountBadge.textContent = String(bookings.length);
 
     if (!bookings.length) {
-      bookingListEl.innerHTML = '<p class="text-xs text-[#7A746D] py-4">No bookings yet. Pick an afternoon above to reserve your spot.</p>';
+      bookingListEl.innerHTML = `
+        <div class="py-6 text-center">
+          <p class="text-xs font-medium text-ink">No bookings yet</p>
+          <p class="text-[11px] text-[#7A746D] mt-1">Pick an open time to get started.</p>
+          <svg class="w-10 h-16 mx-auto mt-5 text-citrus opacity-65" viewBox="0 0 60 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M30 92V14" />
+            <path d="M30 58C18 52 14 40 20 32C28 34 30 46 30 58Z" />
+            <path d="M30 44C42 38 46 26 40 18C32 20 30 32 30 44Z" />
+            <path d="M30 74C20 70 16 60 22 54C28 56 30 66 30 74Z" />
+          </svg>
+        </div>`;
       return;
     }
 
@@ -320,7 +364,7 @@
         const priceVal = Number(booking.total) || 0;
         const priceLabel = priceVal === 0 ? 'Free' : `$${priceVal}`;
         return `
-          <article class="border border-[#ECECEC] bg-[#FFFEFC] p-4 rounded-sm">
+          <article class="border border-[#F5C8B4] bg-[#FFFEFC] p-4 rounded-sm">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A746D]">${expLabel}</p>
@@ -358,6 +402,7 @@
     form.reset();
     guestsInput.value = '1';
     notesCounter.textContent = '0 / 300';
+    syncExperienceCards();
     syncTimeAvailability();
     updateTotal();
   });
