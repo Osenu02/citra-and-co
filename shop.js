@@ -370,4 +370,10 @@
   if (productParam) {
     openModal(productParam);
   }
+
+  window.CitraStore.ready.then(() => {
+    wishlist = sanitizeWishlist(read(WISHLIST_KEY, []));
+    renderCategoryButtons();
+    renderProducts();
+  });
 })();

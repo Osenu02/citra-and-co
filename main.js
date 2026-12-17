@@ -204,6 +204,15 @@
 
   const productMap = Object.fromEntries(PRODUCTS.map((item) => [item.id, item]));
 
+  const syncProductCatalog = (items) => {
+    if (!Array.isArray(items) || !items.length) return;
+    const valid = items.filter((item) => item && typeof item.id === 'string' && typeof item.name === 'string' && typeof item.price === 'number');
+    if (!valid.length) return;
+    PRODUCTS.splice(0, PRODUCTS.length, ...valid);
+    Object.keys(productMap).forEach((key) => { delete productMap[key]; });
+    valid.forEach((item) => { productMap[item.id] = item; });
+  };
+
   /* Render clean CSS product illustrations inside Shop, Quick View & Bag */
   const renderArtMarkup = (art, sizeClass = 'scale-100', customTone = '') => {
     const toneStyle = customTone ? ` style="background:${customTone}"` : '';
@@ -551,6 +560,23 @@
   const yearEl = $('#footerYear');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  const loadCatalog = async () => {
+    if (window.location.protocol === 'file:' || typeof fetch !== 'function') return PRODUCTS;
+    try {
+      const response = await fetch('./products.json');
+      if (!response.ok) return PRODUCTS;
+      const data = await response.json();
+      syncProductCatalog(data);
+      bag = sanitizeBag(read(BAG_KEY, []));
+      renderBag();
+    } catch {
+      // Keep inline catalog fallback on offline/network errors
+    }
+    return PRODUCTS;
+  };
+
+  const ready = loadCatalog();
+
   /* Expose shared store API */
   window.CitraStore = {
     BAG_KEY,
@@ -559,6 +585,7 @@
     SIGNUPS_KEY,
     PRODUCTS,
     productMap,
+    ready,
     read,
     write,
     renderArtMarkup,
