@@ -341,14 +341,19 @@
     const bookings = read(BOOKINGS_KEY, [])
       .filter((entry) => entry && typeof entry.date === 'string' && typeof entry.time === 'string')
       .sort((a, b) => (a.date === b.date ? a.time.localeCompare(b.time) : a.date.localeCompare(b.date)));
+    const bookingsSprig = $('#bookingsSprig');
     bookingCountBadge.textContent = String(bookings.length);
 
     if (!bookings.length) {
+      if (bookingsSprig) {
+        bookingsSprig.classList.add('hidden');
+        bookingsSprig.classList.remove('flex');
+      }
       bookingListEl.innerHTML = `
-        <div class="py-6 text-center">
-          <p class="text-xs font-medium text-ink">No bookings yet</p>
+        <div class="py-10 text-center">
+          <p class="text-xs font-semibold text-ink">No bookings yet</p>
           <p class="text-[11px] text-[#7A746D] mt-1">Pick an open time to get started.</p>
-          <svg class="w-10 h-16 mx-auto mt-5 text-citrus opacity-65" viewBox="0 0 60 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="w-10 h-16 mx-auto mt-6 text-citrus opacity-65" viewBox="0 0 60 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M30 92V14" />
             <path d="M30 58C18 52 14 40 20 32C28 34 30 46 30 58Z" />
             <path d="M30 44C42 38 46 26 40 18C32 20 30 32 30 44Z" />
@@ -358,24 +363,29 @@
       return;
     }
 
+    if (bookingsSprig) {
+      bookingsSprig.classList.remove('hidden');
+      bookingsSprig.classList.add('flex');
+    }
+
     bookingListEl.innerHTML = bookings
       .map((booking) => {
         const expLabel = booking.experienceLabel || EXPERIENCES[booking.experience]?.label || booking.experience || 'Studio visit';
         const priceVal = Number(booking.total) || 0;
         const priceLabel = priceVal === 0 ? 'Free' : `$${priceVal}`;
         return `
-          <article class="border border-[#F5C8B4] bg-[#FFFEFC] p-4 rounded-sm">
+          <article class="border border-[#F5C8B4] bg-white p-4 rounded-md">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A746D]">${expLabel}</p>
-                <h3 class="font-serif text-base font-semibold uppercase tracking-[0.08em] text-ink mt-0.5">${formatDisplayDate(booking.date)}</h3>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-citrus">${expLabel}</p>
+                <h3 class="font-serif text-base font-semibold uppercase tracking-[0.08em] text-ink mt-1">${formatDisplayDate(booking.date)}</h3>
               </div>
               <span class="bg-citrus text-white text-[10px] font-semibold px-2 py-0.5 rounded-sm">${priceLabel}</span>
             </div>
-            <p class="text-xs text-[#7A746D] mt-1">
+            <p class="text-xs text-[#7A746D] mt-0.5">
               ${formatTimeLabel(booking.time)} · ${booking.guests} ${booking.guests === 1 ? 'guest' : 'guests'} · ${booking.name}
             </p>
-            <button type="button" data-cancel="${booking.id}" class="mt-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-citrus border-b border-citrus pb-0.5 hover:opacity-80 transition">
+            <button type="button" data-cancel="${booking.id}" class="mt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#7A746D] hover:text-citrus transition">
               Cancel booking
             </button>
           </article>`;
