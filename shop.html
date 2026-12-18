@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Page metadata, Tailwind theme and shared styles -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Citra &amp; Co. Shop — Handmade vases, tableware, candles and dried botanicals.">
@@ -31,6 +32,7 @@
 </head>
 <body class="bg-sand font-sans text-ink text-sm leading-relaxed antialiased">
 
+  <!-- Centered page container -->
   <div class="max-w-[1200px] mx-auto bg-white shadow-sm">
     <!-- ========== HEADER & NAVIGATION ========== -->
     <header class="bg-white">
@@ -76,8 +78,9 @@
     </header>
 
     <main>
-      <!-- ========== SHOP HERO ========== -->
+      <!-- ========== SHOP HERO: INTRODUCTION AND PRODUCT ILLUSTRATION ========== -->
       <section class="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] items-center gap-6 px-6 sm:px-10 py-10 hero-gradient relative overflow-hidden">
+        <!-- Shop page introduction -->
         <div>
           <p class="text-[10px] uppercase tracking-[0.18em] text-[#7A746D] mb-2">
             <a href="index.html" class="hover:text-ink">Home</a> / <span class="text-citrus">Shop</span>
@@ -107,8 +110,9 @@
         </div>
       </section>
 
-      <!-- ========== FILTER TOOLBAR ========== -->
+      <!-- ========== FILTER TOOLBAR: CATEGORIES, SEARCH AND SORT ========== -->
       <section class="px-6 sm:px-10 pt-6 pb-4 border-b border-[#ECECEC] bg-white" aria-label="Filter products">
+        <!-- Category filters and text search -->
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div id="categoryButtons" class="flex flex-wrap gap-2" role="group" aria-label="Filter by category"></div>
 
@@ -131,6 +135,7 @@
           </div>
         </div>
 
+        <!-- Price, wishlist and matching product count -->
         <div class="flex flex-wrap items-center justify-between gap-4 mt-4 pt-3 border-t border-[#F4F4F4]">
           <div class="flex items-center gap-3">
             <label for="maxPrice" class="text-[10px] uppercase tracking-[0.16em] text-[#7A746D]">Max price</label>
@@ -148,8 +153,9 @@
         </div>
       </section>
 
-      <!-- ========== PRODUCT GRID ========== -->
+      <!-- ========== PRODUCT GRID AND FILTER EMPTY STATE ========== -->
       <section class="px-6 sm:px-10 py-8">
+        <!-- Product cards are rendered here from the JavaScript catalog -->
         <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Product catalog"></div>
 
         <!-- Empty State -->
@@ -162,7 +168,7 @@
         </div>
       </section>
 
-      <!-- ========== STUDIO SECONDS CALLOUT ========== -->
+      <!-- ========== STUDIO SECONDS PROMOTION ========== -->
       <section class="mx-6 sm:mx-10 mb-10 bg-citrus text-white p-7 sm:p-9 grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-6">
         <div>
           <p class="text-[10px] uppercase tracking-[0.18em] opacity-90">Studio seconds</p>
@@ -180,7 +186,7 @@
       </section>
     </main>
 
-    <!-- ========== FOOTER ========== -->
+    <!-- ========== SHARED SITE FOOTER ========== -->
     <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] px-6 sm:px-10 py-6">
       <p class="text-[11px] uppercase tracking-[0.16em] text-[#7A746D]">
         © <span id="footerYear">2026</span> Citra &amp; Co. — Handmade with warmth
@@ -194,14 +200,14 @@
     </footer>
   </div>
 
-  <!-- ========== QUICK-VIEW MODAL ========== -->
+  <!-- ========== QUICK-VIEW MODAL AND BACKDROP ========== -->
   <div id="quickBackdrop" class="fixed inset-0 z-[60] bg-ink/55" hidden></div>
   <section id="quickModal" class="fixed z-[61] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(740px,92vw)] max-h-[90vh] overflow-y-auto bg-white shadow-2xl p-5 sm:p-7" role="dialog" aria-modal="true" aria-labelledby="quickTitle" aria-hidden="true" hidden>
     <button id="modalClose" type="button" class="absolute top-3 right-3 w-9 h-9 border border-[#ECECEC] bg-white hover:border-citrus text-xl leading-none flex items-center justify-center transition" aria-label="Close quick view">×</button>
     <div id="quickContent" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center"></div>
   </section>
 
-  <!-- ========== SHOPPING BAG DRAWER ========== -->
+  <!-- ========== SHARED SHOPPING BAG DRAWER AND BACKDROP ========== -->
   <div id="drawerBackdrop" class="fixed inset-0 bg-ink/40 z-40" hidden></div>
   <aside id="bagDrawer" class="fixed top-0 right-0 z-50 h-screen w-[min(420px,92vw)] bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col" aria-label="Shopping bag" aria-hidden="true">
     <div class="flex items-center justify-between px-6 py-5 border-b border-[#ECECEC]">
@@ -209,6 +215,7 @@
       <button id="drawerClose" type="button" class="text-2xl leading-none text-[#7A746D] hover:text-ink px-1" aria-label="Close shopping bag">×</button>
     </div>
 
+    <!-- Bag contents and free-shipping progress -->
     <div class="px-6 pt-4">
       <p id="shippingProgressLabel" class="text-[11px] text-[#7A746D]"></p>
       <div class="h-1.5 bg-mist rounded-full overflow-hidden mt-2">
@@ -220,6 +227,7 @@
 
     <p id="checkoutConfirmation" class="mx-6 mb-3 p-3 bg-[#EBF6EE] text-[#28734D] text-xs rounded border border-[#CBE7D2]" hidden></p>
 
+    <!-- Subtotal and checkout actions -->
     <div class="px-6 py-5 border-t border-[#ECECEC]">
       <div class="flex items-center justify-between text-sm mb-4">
         <span class="uppercase tracking-[0.14em] text-[11px] text-[#7A746D]">Subtotal</span>
@@ -234,11 +242,12 @@
     </div>
   </aside>
 
-  <!-- Back-to-top button -->
+  <!-- Back-to-top control -->
   <button id="backToTop" type="button" class="fixed bottom-5 right-5 z-30 w-10 h-10 rounded-full bg-citrus hover:bg-[#d96d0e] text-white shadow-lg flex items-center justify-center text-sm opacity-0 pointer-events-none translate-y-2 transition-all duration-200" aria-label="Back to top">
     ↑
   </button>
 
+  <!-- Shared and Shop page behavior -->
   <script src="main.js"></script>
   <script src="shop.js"></script>
 </body>
